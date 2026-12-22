@@ -1,6 +1,8 @@
 # LazyVim
 
-My personal LazyVim config.
+Server profile for my LazyVim config. It keeps the editing plugins and
+keybindings without installing language servers, debuggers, formatters, or
+linters.
 
 ## WARNING
 
@@ -18,30 +20,23 @@ mv ~/.cache/nvim{,.bak}
 
 ## Installation
 
-1. Install Neovim and GNU Stow
-
-On MacOS:
+On Raspberry Pi OS or Debian, install the supporting packages:
 
 ```bash
-brew install neovim
-brew install stow
+sudo apt install git stow curl ca-certificates ripgrep fd-find unzip
 ```
 
-On Linux:
+Use Neovim 0.12 or newer. Check `apt-cache policy neovim` before using the
+distribution package. If it is too old, use the official `nvim-linux-arm64`
+release on 64-bit Raspberry Pi OS. Install Tree-sitter CLI 0.26.1+ and a C
+compiler only if you want the additional syntax parsers; the profile skips
+automatic parser installation when either tool is missing.
+
+Clone over HTTPS and stow from the checkout:
 
 ```bash
-sudo pacman -S neovim
-sudo pacman -S stow
-```
-
-2. clone this repo
-
-```bash
-git clone git@github.com:DarrenVictoriano/lazyvim.git lazyvim
-```
-
-3. symlink it using GNU Stow
-
-```bash
-stow -t ~ lazyvim
+git clone --branch server-use --single-branch https://github.com/DarrenVictoriano/lazyvim.git "$HOME/lazyvim"
+cd "$HOME/lazyvim"
+stow --no-folding --ignore='^README\.md$' -t "$HOME" .
+nvim
 ```
